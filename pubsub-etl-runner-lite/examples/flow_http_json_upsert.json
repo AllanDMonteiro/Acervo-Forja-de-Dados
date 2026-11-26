@@ -1,0 +1,14 @@
+{
+  "flow_id": "demo-001",
+  "source": {
+    "type": "HTTP_JSON",
+    "credential": "DEMO_API_TOKEN",
+    "params": {"url": "https://api.example.com/v1/campaign-stats", "records_path": "data", "next_path": "paging.next",
+               "query": {"since": "2026-01-01", "until": "2026-01-07"}}
+  },
+  "transform": [
+    {"type": "TAXONOMY", "field": "campaign_name", "separator": "_", "columns": ["pais", "objetivo", "formato", "periodo"]}
+  ],
+  "destination": {"type": "BIGQUERY", "project": "your-gcp-project", "dataset": "raw_demo", "table": "campaign_stats",
+                  "mode": "upsert", "keys": ["date", "campaign_id"]}
+}

@@ -1,0 +1,6 @@
+# Quem: contas do anunciante e regras de escrita
+days_back: 7
+write_mode: WRITE_UPSERT
+accounts:
+  - id: "7000000000000000001"
+    name: Brand A BR

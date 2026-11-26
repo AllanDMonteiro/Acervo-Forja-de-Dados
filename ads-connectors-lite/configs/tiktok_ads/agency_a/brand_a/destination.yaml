@@ -1,0 +1,3 @@
+# Para onde: fonte única do destino (sem "dataset padrão")
+project: "${BQ_DEST_PROJECT}"
+dataset: raw_tiktok_ads

@@ -1,0 +1,5 @@
+# O quê: 1 arquivo = 1 relatório = 1 Cloud Run Job
+table: brand_a_meta_campaign_age_gender
+level: campaign
+breakdowns: [age, gender]
+fields: [campaign_id, campaign_name, impressions, clicks, spend, actions]

@@ -1,0 +1,5 @@
+table: brand_a_tiktok_campaign_daily
+report_type: BASIC
+data_level: AUCTION_CAMPAIGN
+dimensions: [campaign_id, stat_time_day]
+metrics: [spend, impressions, clicks, conversion]

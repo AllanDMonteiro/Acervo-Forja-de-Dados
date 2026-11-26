@@ -1,0 +1,35 @@
+# Sem segredos aqui: o bloco `secrets` aponta para Airflow Variables (ou Secret Manager backend).
+defaults:
+  schedule: "15 6 * * *"
+  retries: 3
+
+pipelines:
+  - client: client_a
+    source: facebook
+    image: REGION-docker.pkg.dev/PROJECT/singer/tap-facebook:1.0.0
+    stream: ads_insights
+    start_date: "2026-01-01"
+    project_id: your-gcp-project
+    dataset: raw_ads
+    table_template: "facebook_ads_insights_{account_id}"
+    accounts:
+      - id: "000000000000001"
+      - id: "000000000000002"
+    secrets:
+      ACCESS_TOKEN: client_a_facebook_access_token
+    config:
+      attribution_window: 7
+
+  - client: client_a
+    source: tiktok
+    image: REGION-docker.pkg.dev/PROJECT/singer/tap-tiktok:1.0.0
+    stream: ad_insights_daily
+    schedule: "45 6 * * *"
+    project_id: your-gcp-project
+    dataset: raw_ads
+    table_template: "tiktok_ad_insights_{account_id}"
+    accounts: ["7000000000000000001"]
+    secrets:
+      ACCESS_TOKEN: client_a_tiktok_access_token
+    resources:
+      limit_memory: 2Gi

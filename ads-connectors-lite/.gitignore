@@ -1,0 +1,6 @@
+.env
+*.json
+!configs/**/*.json
+out/
+__pycache__/
+.venv/

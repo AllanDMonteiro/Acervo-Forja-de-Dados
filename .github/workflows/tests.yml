@@ -1,0 +1,17 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [ads-connectors-lite, pubsub-etl-runner-lite, singer-dag-factory-lite]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install PyYAML requests flask pytest
+      - run: python -m pytest -q
