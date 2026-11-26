@@ -1,0 +1,21 @@
+config {
+  type: "view",
+  schema: "gold",
+  description: "Resumo semanal por marca × plataforma, com variação contra a semana anterior.",
+  tags: ["gold"]
+}
+
+WITH weekly AS (
+  SELECT
+    DATE_TRUNC(date, WEEK(MONDAY)) AS week,
+    brand, platform,
+    SUM(spend) AS spend, SUM(impressions) AS impressions, SUM(clicks) AS clicks, SUM(conversions) AS conversions
+  FROM ${ref("ads_all_platforms_gold")}
+  GROUP BY week, brand, platform
+)
+SELECT
+  *,
+  SAFE_DIVIDE(spend - LAG(spend) OVER w, LAG(spend) OVER w) AS spend_wow,
+  SAFE_DIVIDE(spend, conversions)                            AS cpa
+FROM weekly
+WINDOW w AS (PARTITION BY brand, platform ORDER BY week)

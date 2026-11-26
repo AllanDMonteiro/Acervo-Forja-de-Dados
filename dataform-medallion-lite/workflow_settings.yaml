@@ -1,0 +1,8 @@
+defaultProject: your-gcp-project
+defaultLocation: US
+defaultDataset: silver
+defaultAssertionDataset: dataform_assertions
+dataformCoreVersion: 3.0.8
+vars:
+  raw_project: your-gcp-project
+  lookback_days: "7"   # janela reprocessada no incremental (plataformas revisam métricas)

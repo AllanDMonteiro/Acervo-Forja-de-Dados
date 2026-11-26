@@ -1,0 +1,14 @@
+api_base_url: https://api.example-adserver.com/v1
+token_env: ADSERVER_TOKEN        # nome da env var / secret, nunca o valor
+account_id: "000000"
+reports:
+  - name: delivery_by_device
+    table: your-gcp-project.raw_adserver.delivery_by_device
+    date_field: date
+    dimensions: [date, campaign_id, line_item_id, device]
+    metrics: [impressions, clicks, video_completions, spend]
+  - name: delivery_by_region
+    table: your-gcp-project.raw_adserver.delivery_by_region
+    footer_marker: "Total"
+    dimensions: [date, campaign_id, region]
+    metrics: [impressions, clicks]

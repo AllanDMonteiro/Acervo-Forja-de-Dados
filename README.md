@@ -7,6 +7,11 @@ Modelos de engenharia de dados para marketing e mídia paga no Google Cloud: ing
 | [ads-connectors-lite](ads-connectors-lite/) | Motor de conectores de mídia guiado por YAML: 1 arquivo = 1 relatório = 1 Cloud Run Job, com upsert por dia no BigQuery | Python, Cloud Run Jobs, BigQuery, Secret Manager |
 | [pubsub-etl-runner-lite](pubsub-etl-runner-lite/) | Worker assíncrono que executa fluxos de ETL recebidos pelo Pub/Sub, com registry de conectores, transforms e MERGE | Python, Flask, Pub/Sub, Cloud Run, BigQuery |
 | [singer-dag-factory-lite](singer-dag-factory-lite/) | Gerador de DAGs do Airflow a partir de YAML, um pod Singer por conta de anúncio | Airflow, Kubernetes, Singer, BigQuery |
+| [async-report-runner-lite](async-report-runner-lite/) | Motor para APIs de relatório assíncrono (criar → aguardar com backoff → baixar CSV → carregar) | Python, Cloud Run Jobs, BigQuery |
+| [mmp-pull-lite](mmp-pull-lite/) | Pull de relatórios brutos de MMP (instalações/eventos) com fatias diárias, retry e detecção de buracos | Python, Cloud Run Jobs, BigQuery |
+| [campaign-pacing-lite](campaign-pacing-lite/) | Contratado (planilha) × entregue (BigQuery): pacing por linha de campanha e alertas | Python, Sheets API, BigQuery, webhook |
+| [drive-report-export-lite](drive-report-export-lite/) | Export recorrente BigQuery → Google Drive por parceiro, CSV/XLSX, sem duplicar arquivos | Python, BigQuery, Drive API |
+| [dataform-medallion-lite](dataform-medallion-lite/) | Camadas raw → silver → gold no Dataform geradas por configuração, com assertions de qualidade e freshness | Dataform, BigQuery, JavaScript, SQL |
 
 ## Princípios comuns
 

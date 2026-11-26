@@ -1,0 +1,10 @@
+partners:
+  - slug: Partner A
+    folder_id: "DRIVE_FOLDER_ID_A"
+    period: monthly
+    format: xlsx
+    sql_file: sql/partner_delivery.sql
+  - slug: Partner B
+    folder_id: "DRIVE_FOLDER_ID_B"
+    period: weekly
+    sql_file: sql/partner_delivery.sql

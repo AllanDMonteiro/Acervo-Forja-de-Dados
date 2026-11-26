@@ -1,0 +1,24 @@
+config {
+  type: "table",
+  schema: "gold",
+  description: "Mídia paga de todas as marcas e plataformas, com métricas derivadas, pronta para BI.",
+  bigquery: { partitionBy: "date", clusterBy: ["brand", "platform"] },
+  assertions: { uniqueKey: ["date", "brand", "platform", "campaign_id"], rowConditions: ["spend >= 0", "clicks <= impressions OR impressions = 0"] },
+  tags: ["gold"]
+}
+
+js {
+  const { brands } = require("includes/brands");
+  const silverTables = brands.flatMap((b) => Object.keys(b.platforms).map((p) => `${b.id}_${p}_silver`));
+}
+
+WITH unified AS (
+  ${silverTables.map((t) => `SELECT * FROM ${ref(t)}`).join("\n  UNION ALL\n  ")}
+)
+SELECT
+  *,
+  SAFE_DIVIDE(clicks, impressions)        AS ctr,
+  SAFE_DIVIDE(spend, clicks)              AS cpc,
+  SAFE_DIVIDE(spend, impressions) * 1000  AS cpm,
+  SAFE_DIVIDE(spend, conversions)         AS cpa
+FROM unified

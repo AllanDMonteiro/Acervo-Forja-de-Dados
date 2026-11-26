@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        project: [ads-connectors-lite, pubsub-etl-runner-lite, singer-dag-factory-lite]
+        project: [ads-connectors-lite, pubsub-etl-runner-lite, singer-dag-factory-lite, async-report-runner-lite, mmp-pull-lite, campaign-pacing-lite, drive-report-export-lite]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -13,5 +13,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install PyYAML requests flask pytest
+      - run: pip install PyYAML requests flask openpyxl pytest
       - run: python -m pytest -q
+
+  dataform-compile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dataform-medallion-lite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - run: npm i -g @dataform/cli@3
+      - run: dataform compile
